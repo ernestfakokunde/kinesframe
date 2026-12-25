@@ -1,7 +1,36 @@
-export const projects = [
-  { slug: 'clarity-finance', title: 'Clarity, in motion', category: 'Motion', type: 'Concept', description: 'A short product story that turns a complicated money moment into a clear next step.', image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1400&q=85', tone: 'pink', year: '2026' },
-  { slug: 'form-and-function', title: 'Form & function', category: 'Design', type: 'Concept', description: 'A flexible visual identity built to make a growing product feel instantly familiar.', image: 'https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1400&q=85', tone: 'blue', year: '2026' },
-  { slug: 'good-day-studio', title: 'A better kind of day', category: 'Web', type: 'Concept', description: 'A warm, focused landing page that helps a new idea explain itself in seconds.', image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85', tone: 'peach', year: '2026' },
+import video1029 from './assets/1029.mp4'
+import video1102 from './assets/1102.mp4'
+import video1221 from './assets/1221 (2).mp4'
+import videoProject14 from './assets/Video Project 14.mp4'
+import videoProject12 from './assets/Video Project 12.mp4'
+import estateProImage from './assets/websites/Screenshot 2026-10-15 095212.png'
+import recappEduImage from './assets/websites/Screenshot 2026-11-29 223236.png'
+
+export const webProjects = [
+  {
+    title: 'EstatePro',
+    category: 'Real estate website',
+    url: 'https://estatepro-mu.vercel.app/',
+    description: 'A Nigerian property platform for finding homes to buy or rent. Visitors can explore listings by location and property type, estimate mortgage costs, and get guidance from local advisors.',
+    image: estateProImage,
+    imageAlt: 'EstatePro home page showing its property search and Nigerian market listings',
+  },
+  {
+    title: 'RecappEdu',
+    category: 'Education platform',
+    url: 'https://www.recapp-edu.pro/',
+    description: 'An AI study platform for Nigerian students. It turns notes, PDFs, and past papers into flashcards, practice quizzes, and theory questions, with saved practice sets and progress tracking.',
+    image: recappEduImage,
+    imageAlt: 'RecappEdu home page introducing exam practice from notes and past papers',
+  },
+]
+
+export const uploadedVideos = [
+  { title: 'Video 1029', src: video1029 },
+  { title: 'Video 1102', src: video1102 },
+  { title: 'Video 1221', src: video1221 },
+  { title: 'Video Project 14', src: videoProject14 },
+  { title: 'Video Project 12', src: videoProject12 },
 ]
 
 export const offers = [
@@ -16,5 +45,3 @@ export const processSteps = [
   { number: '03', title: 'Build', detail: 'We make, share progress, and shape the work together.' },
   { number: '04', title: 'Delivery', detail: 'You get the finished work and everything needed to put it to use.' },
 ]
-
-export const categories = ['All', 'Motion', 'Design', 'Web']
