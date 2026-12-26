@@ -4,8 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -k \"vite\" \"node server.js\"",
-    "api": "node server.js",
+    "dev": "vite",
     "start": "node server.js",
     "build": "vite build",
     "lint": "oxlint",
