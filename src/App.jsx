@@ -6,6 +6,7 @@ import { offers, processSteps, uploadedVideos, webProjects } from './data'
 import animatedLogo from './assets/kineframes-logo-animated.svg'
 import brandLogo from './assets/kineframes-logo.svg'
 import animatedWhiteLogo from './assets/kineframes-logo-white-animated.svg'
+import heroArtwork from './assets/Screenshot 2026-12-27 184955.png'
 
 const enter = {
   hidden: { opacity: 0, y: 30, scale: .985, filter: 'blur(8px)' },
@@ -64,12 +65,11 @@ function HeroBrandCard() {
   return <Reveal delay={.12} className="relative mx-auto w-full max-w-[390px] md:ml-auto">
     <div className="relative flex aspect-[.94] w-full items-center justify-center">
       <div className="absolute inset-[8%_2%_3%_8%] rounded-[32px] bg-[#dfe1ff]"/>
-      <motion.div whileHover={reduce ? undefined : { y: -5, rotateX: 2, rotateY: -3, scale: 1.012 }} transition={{ type: 'spring', stiffness: 180, damping: 18 }} className="hero-brand-card absolute inset-[1%_7%_9%_1%] flex flex-col justify-between overflow-hidden rounded-[30px] border border-white/80 p-6 shadow-[0_28px_70px_rgba(31,31,36,.22)] sm:p-8">
-        <div aria-hidden="true" className="hero-card-orbit absolute -right-16 -top-16 size-64 rounded-full border-[38px] border-white/15"/>
-        <div aria-hidden="true" className="hero-card-glow absolute -bottom-28 -right-20 size-72 rounded-full bg-[#ff4d5e]/80 blur-[3px]"/>
-        <div className="relative z-10 flex items-center justify-between"><img src={animatedWhiteLogo} alt="Kineframes Studio" className="block h-[38px] w-[144px] object-contain object-left"/><span className="text-[10px] font-medium uppercase tracking-[.14em] text-white/55">CREATIVE × CODE</span></div>
-        <div className="relative z-10"><p className="mb-3 text-[10px] font-semibold uppercase tracking-[.15em] text-white/60">Creative direction + engineering</p><h2 className="max-w-[310px] text-[clamp(42px,5.5vw,64px)] font-semibold leading-[.9] tracking-[-.085em] text-white">From complex<br/><span className="text-[#ffd3e4]">to clear.</span></h2></div>
-        <div className="relative z-10 flex items-end justify-between gap-4"><div className="flex gap-2 text-[10px] font-semibold uppercase tracking-[.08em] text-white"><span className="rounded-full border border-white/15 bg-white/10 px-3 py-2.5 backdrop-blur-md">Motion</span><span className="rounded-full border border-white/15 bg-white/10 px-3 py-2.5 backdrop-blur-md">Web</span></div><span className="text-[10px] font-medium uppercase tracking-[.14em] text-white/55">STORY / SYSTEM / SOFTWARE</span></div>
+      <motion.div whileHover={reduce ? undefined : { y: -5, rotateX: 2, rotateY: -3, scale: 1.012 }} transition={{ type: 'spring', stiffness: 180, damping: 18 }} className="hero-brand-card absolute inset-[1%_7%_9%_1%] overflow-hidden rounded-[30px] border border-white/80 shadow-[0_28px_70px_rgba(31,31,36,.22)]">
+        <img src={heroArtwork} alt="Colorful illustrated character surrounded by plants on a purple background" className="absolute inset-0 h-full w-full object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#211537]/65 via-transparent to-[#211537]/15"/>
+        <div className="absolute inset-x-5 top-5 z-10 flex items-center justify-between sm:inset-x-7 sm:top-7"><img src={animatedWhiteLogo} alt="Kineframes Studio" className="block h-[34px] w-[132px] object-contain object-left drop-shadow-md"/><span className="text-[9px] font-semibold uppercase tracking-[.14em] text-white/80">CREATIVE × CODE</span></div>
+        <div className="absolute inset-x-5 bottom-5 z-10 sm:inset-x-7 sm:bottom-7"><p className="mb-2 text-[9px] font-semibold uppercase tracking-[.15em] text-white/75">Creative direction + engineering</p><h2 className="max-w-[270px] text-[clamp(36px,4.8vw,56px)] font-semibold leading-[.88] tracking-[-.085em] text-white drop-shadow-md">From complex<br/><span className="text-[#ffd3e4]">to clear.</span></h2></div>
       </motion.div>
       <motion.div aria-hidden="true" animate={reduce ? {} : { y: [0, -7, 0], rotate: [1, 0, 1] }} transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }} className="hero-interface-widget absolute right-[-1%] top-[53%] z-20 w-[142px] rounded-[17px] p-3.5">
         <div className="mb-3 flex items-center justify-between"><span className="flex gap-1"><i/><i/><i/></span><span className="text-[8px] font-bold uppercase tracking-[.12em] text-[#817ca3]">Build / 02</span></div>
