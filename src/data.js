@@ -34,9 +34,10 @@ export const uploadedVideos = [
 ]
 
 export const offers = [
-  { number: '01', title: 'Product video', price: '₦100,000', detail: 'A crisp, considered video that makes your product click.' },
-  { number: '02', title: 'Video + landing page', price: '₦200,000', detail: 'The story and the page, working together from first glance.' },
-  { number: '03', title: 'Creative design & websites', price: 'Request a quote', detail: 'A custom direction for the thing you are ready to make.' },
+  { number: '01', title: 'Websites', detail: 'Landing pages, business sites, web apps and dashboards.' },
+  { number: '02', title: 'Motion videos', detail: 'Launch videos, product explainers, feature promos, UI animation and kinetic type.' },
+  { number: '03', title: 'Creative direction', detail: 'Story, script, storyboard and visuals shaped around your product.' },
+  { number: '04', title: 'Website + motion bundle', detail: 'A website paired with matching motion content for your launch.' },
 ]
 
 export const processSteps = [
