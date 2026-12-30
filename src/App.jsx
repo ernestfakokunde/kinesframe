@@ -63,10 +63,11 @@ function PortfolioGrid() {
     {uploadedVideos.map((video, index) => <Reveal key={video.src} delay={(index + webProjects.length) * .04}>
       <motion.article whileHover={reduce ? undefined : { y: -8, rotateZ: index % 2 ? .25 : -.25 }} transition={{ type: 'spring', stiffness: 220, damping: 19 }} className="work-card group h-full overflow-hidden rounded-[22px] border border-black/[.06] bg-white p-2">
         <video className="aspect-video w-full rounded-[14px] bg-[#1f1f24] object-cover" src={video.src} controls playsInline preload="metadata" aria-label={`${video.title}, with audio controls`}/>
-        <div className="flex items-center justify-between gap-3 px-2 pb-2 pt-3">
+        <div className="flex items-center justify-between gap-3 px-2 pt-3">
           <div><p className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#7773d8]">Motion <span className="mx-1 text-[#d0cde8]">/</span> {String(index + webProjects.length + 1).padStart(2, '0')}</p><h3 className="mt-2 text-[16px] font-semibold tracking-[-.035em]">{video.title}</h3></div>
           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#f4f1f0] px-2.5 py-1.5 text-[10px] font-medium text-[#65636a]"><Volume2 size={12}/> Sound</span>
         </div>
+        <p className="px-2 pb-2 pt-2 text-[13px] leading-[1.65] text-[#77747a]">{video.description}</p>
       </motion.article>
     </Reveal>)}
   </div>
@@ -127,7 +128,7 @@ function Home() {
 }
 
 function Work() {
-  return <main className="relative min-h-[70vh] overflow-hidden bg-[#f7f7f5] py-16 md:py-24"><div className="motion-orb pointer-events-none absolute -left-24 top-8 size-64 rounded-full bg-[#ffd3e4]/45 blur-[90px]"/><div className="pointer-events-none absolute -right-28 top-20 size-72 rounded-full bg-[#dfe1ff]/55 blur-[100px]"/><div className="page-wrap relative mx-auto max-w-[1120px]"><Reveal className="mx-auto mb-10 max-w-2xl text-center"><p className="eyebrow mb-3">Our work</p><h1 className="section-heading">Creative work, built with clarity<span className="text-[#ff4d5e]">.</span></h1><p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#77747a]">Two live web projects and five motion pieces. Explore the websites or play each video with its original sound.</p></Reveal><PortfolioGrid/></div></main>
+  return <main className="relative min-h-[70vh] overflow-hidden bg-[#f7f7f5] py-16 md:py-24"><div className="motion-orb pointer-events-none absolute -left-24 top-8 size-64 rounded-full bg-[#ffd3e4]/45 blur-[90px]"/><div className="pointer-events-none absolute -right-28 top-20 size-72 rounded-full bg-[#dfe1ff]/55 blur-[100px]"/><div className="page-wrap relative mx-auto max-w-[1120px]"><Reveal className="mx-auto mb-10 max-w-2xl text-center"><p className="eyebrow mb-3">Our work</p><h1 className="section-heading">Creative work, built with clarity<span className="text-[#ff4d5e]">.</span></h1><p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#77747a]">Two live web projects and eight motion pieces. Explore the websites or play each video with its original sound.</p></Reveal><PortfolioGrid/></div></main>
 }
 function StartProject() {
   const [status, setStatus] = useState('idle')

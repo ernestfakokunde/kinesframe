@@ -3,6 +3,9 @@ import video1102 from './assets/1102.mp4'
 import video1221 from './assets/1221 (2).mp4'
 import videoProject14 from './assets/Video Project 14.mp4'
 import videoProject12 from './assets/Video Project 12.mp4'
+import video1104 from './assets/1104.mp4'
+import video1202 from './assets/1202(1).mp4'
+import videoProject11 from './assets/Video Project 11.mp4'
 import estateProImage from './assets/websites/Screenshot 2026-10-15 095212.png'
 import recappEduImage from './assets/websites/Screenshot 2026-11-29 223236.png'
 
@@ -26,11 +29,14 @@ export const webProjects = [
 ]
 
 export const uploadedVideos = [
-  { title: 'Grow', src: video1029 },
-  { title: 'Chowdeck Concept', src: video1102 },
-  { title: 'Elios Product Promo', src: video1221 },
-  { title: 'Apple Brand Film Concept', src: videoProject14 },
-  { title: 'Elios Card Film', src: videoProject12 },
+  { title: 'Grow', src: video1029, description: 'A motion concept that gives the Grow brand a clear, energetic visual voice.' },
+  { title: 'Chowdeck Concept', src: video1102, description: 'A food delivery concept built around bold movement and a quick, upbeat pace.' },
+  { title: 'Motion Piece 1104', src: video1104, description: 'A short motion design piece exploring movement, pacing, and visual storytelling.' },
+  { title: 'Elios Product Promo', src: video1221, description: 'A product focused promo for Elios, shaped to make the key details easy to follow.' },
+  { title: 'Motion Piece 1202', src: video1202, description: 'A concise visual study in motion, composition, and timing.' },
+  { title: 'Motion Study 11', src: videoProject11, description: 'A short motion design study with a focus on clear visual rhythm.' },
+  { title: 'Apple Brand Film Concept', src: videoProject14, description: 'A brand film concept focused on a clean, considered product story.' },
+  { title: 'Elios Card Film', src: videoProject12, description: 'A compact Elios card film that brings the product presentation to life.' },
 ]
 
 export const offers = [
