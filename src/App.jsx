@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Check, ExternalLink, Menu, MessageCircle, PenTool, Sparkles, Volume2, X } from 'lucide-react'
+import { FaEnvelope, FaGithub, FaXTwitter } from 'react-icons/fa6'
 import { offers, processSteps, uploadedVideos, webProjects } from './data'
 import animatedLogo from './assets/kineframes-logo-animated.svg'
 import brandLogo from './assets/kineframes-logo.svg'
@@ -43,11 +44,23 @@ function Header() {
     <AnimatePresence initial={false}>{open && <motion.nav initial={reduce ? false : { opacity: 0, height: 0, y: -8 }} animate={{ opacity: 1, height: 'auto', y: 0 }} exit={reduce ? undefined : { opacity: 0, height: 0, y: -8 }} transition={{ duration: reduce ? 0 : .24, ease: 'easeOut' }} aria-label="Mobile navigation" className="page-wrap grid gap-1 overflow-hidden pb-4 md:hidden">{links.map(([label, to]) => <Link onClick={() => setOpen(false)} key={label} to={to} className="rounded-xl px-3 py-3 text-sm transition-colors hover:bg-[#f0efff]">{label}</Link>)}<Link onClick={() => setOpen(false)} to="/start" className="rounded-xl bg-[#1f1f24] px-3 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#5b55c6]">Start a project <ArrowUpRight className="ml-2 inline" size={14}/></Link></motion.nav>}</AnimatePresence>
   </motion.header>
 }
-function Footer() {
-  const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER?.replace(/\D/g, '')
-  return <Reveal><footer className="border-t border-black/[.08] py-8"><div className="page-wrap flex flex-col justify-between gap-4 text-xs text-[#77747a] sm:flex-row sm:items-center"><Link to="/" aria-label="Kineframes Studio home" className="inline-flex w-fit items-center rounded-md"><img src={brandLogo} alt="Kineframes Studio" className="block h-10 w-[152px] object-contain" /></Link><span>We make complex ideas easy to understand.</span>{whatsappNumber ? <a className="inline-flex items-center gap-2 text-[#1f1f24] transition-colors hover:text-[#ff4d5e]" href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer"><MessageCircle size={14}/> Chat on WhatsApp</a> : <span className="inline-flex items-center gap-2" title="Set VITE_WHATSAPP_NUMBER in .env"><MessageCircle size={14}/> WhatsApp number needed</span>}<span>© {new Date().getFullYear()} Kineframes Studio</span></div></footer></Reveal>
+function XBrandIcon() {
+  return <FaXTwitter aria-hidden="true" className="size-[18px]"/>
 }
 
+function GitHubBrandIcon() {
+  return <FaGithub aria-hidden="true" className="size-[18px]"/>
+}
+
+function SocialLinks({ className = '' }) {
+  const linkClass = 'inline-flex items-center gap-2 text-[#65636a] transition-colors hover:text-[#1f1f24] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7773d8]'
+  return <nav aria-label="Social links" className={`flex flex-wrap items-center gap-x-5 gap-y-3 ${className}`}><a className={linkClass} href="https://x.com/kineframes" target="_blank" rel="noreferrer" aria-label="Kineframes on X"><XBrandIcon/></a><a className={linkClass} href="https://github.com/ernestfakokunde" target="_blank" rel="noreferrer" aria-label="GitHub profile for Ernest Fakokunde"><GitHubBrandIcon/> GitHub</a><a className={linkClass} href="mailto:ernestfakokunde9@gmail.com" aria-label="Email Ernest Fakokunde"><FaEnvelope aria-hidden="true" className="size-4"/> Email</a></nav>
+}
+
+function Footer() {
+  const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER?.replace(/\D/g, '')
+  return <Reveal><footer className="border-t border-black/[.08] py-8"><div className="page-wrap flex flex-col justify-between gap-5 text-xs text-[#77747a] sm:flex-row sm:items-center"><div className="flex flex-col gap-1"><Link to="/" aria-label="Kineframes Studio home" className="inline-flex w-fit items-center rounded-md"><img src={brandLogo} alt="Kineframes Studio" className="block h-10 w-[152px] object-contain" /></Link><span>We make complex ideas easy to understand.</span></div><div className="flex flex-wrap items-center gap-x-5 gap-y-3"><SocialLinks/>{whatsappNumber && <a className="inline-flex items-center gap-2 text-[#65636a] transition-colors hover:text-[#ff4d5e]" href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer"><MessageCircle size={15} strokeWidth={1.8}/> WhatsApp</a>}</div><span>Â© {new Date().getFullYear()} Kineframes Studio</span></div></footer></Reveal>
+}
 function PortfolioGrid() {
   const reduce = useReducedMotion()
   return <div className="space-y-16 md:space-y-24">
@@ -119,7 +132,7 @@ function Home() {
     <section className="hero-spray relative overflow-hidden"><motion.div aria-hidden="true" className="pointer-events-none absolute -right-20 top-24 size-72 rounded-full bg-[#ffd3e4]/70 blur-[90px]" animate={reduce ? {} : { x: [0, -35, 0], y: [0, 28, 0], scale: [1, 1.13, 1] }} transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}/>
       <div className="page-wrap relative py-7 md:py-10">
         <div className="relative grid min-h-[540px] items-center gap-8 overflow-hidden rounded-[28px] border border-[#1f1f24]/[.05] bg-[#fff0f5] px-6 py-10 sm:px-10 md:grid-cols-[1.1fr_.9fr] md:gap-4 md:rounded-[36px] md:px-14 md:py-14 lg:px-[72px]"><div className="pointer-events-none absolute -right-20 -top-36 size-[420px] rounded-full bg-[#ffd3e4]/80 blur-[80px]"/><div className="pointer-events-none absolute -bottom-40 left-[28%] size-[350px] rounded-full bg-[#e4e6ff]/70 blur-[90px]"/>
-        <div className="relative z-10"><Reveal className="text-center"><h1 className="mx-auto max-w-[620px] text-[clamp(42px,5vw,68px)] font-semibold leading-[1.01] tracking-[-.07em]">We make complex ideas <span className="relative inline-block">easy<span className="absolute inset-x-[-.07em] bottom-[.02em] -z-10 h-[.34em] rotate-[-2deg] rounded-full bg-[#ffd3e4]"/></span> to understand.</h1><p className="mx-auto mt-6 max-w-[380px] text-sm leading-relaxed text-[#65636a] sm:text-base">Creative direction, motion design, and hands-on engineering for products people can use.</p><div className="mt-7 flex flex-wrap justify-center gap-3"><Link to="/start" className="pill">Start a project <ArrowUpRight size={16}/></Link><Link to="/work" className="pill pill-light">See the work <ArrowRight size={15}/></Link></div><div className="mt-9 hidden items-center justify-center gap-3 text-[10px] uppercase tracking-[.15em] text-[#77747a] sm:flex"><span className="h-px w-9 bg-[#ff4d5e]"/> Creative direction · Motion · Engineering</div></Reveal></div>
+        <div className="relative z-10"><Reveal className="text-center"><h1 className="mx-auto max-w-[620px] text-[clamp(42px,5vw,68px)] font-semibold leading-[1.01] tracking-[-.07em]">We make complex ideas <span className="relative inline-block">easy<span className="absolute inset-x-[-.07em] bottom-[.02em] -z-10 h-[.34em] rotate-[-2deg] rounded-full bg-[#ffd3e4]"/></span> to understand.</h1><p className="mx-auto mt-6 max-w-[380px] text-sm leading-relaxed text-[#65636a] sm:text-base">Creative direction, motion design, and hands-on engineering for products people can use.</p><div className="mt-7 flex flex-wrap justify-center gap-3"><Link to="/start" className="pill">Start a project <ArrowUpRight size={16}/></Link><Link to="/work" className="pill pill-light">See the work <ArrowRight size={15}/></Link></div><SocialLinks className="mt-6 justify-center text-xs"/><div className="mt-9 hidden items-center justify-center gap-3 text-[10px] uppercase tracking-[.15em] text-[#77747a] sm:flex"><span className="h-px w-9 bg-[#ff4d5e]"/> Creative direction · Motion · Engineering</div></Reveal></div>
         <HeroBrandCard/>
         <a href="#work" className="relative z-10 mt-8 hidden items-center gap-2 text-[10px] uppercase tracking-[.16em] text-[#77747a] md:flex">Scroll to explore <ArrowDown size={14}/></a>
         </div>
