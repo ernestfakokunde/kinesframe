@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { BrowserRouter, Link, NavLink, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowDown, ArrowRight, ArrowUpRight, Braces, Check, ExternalLink, Menu, MessageCircle, PenTool, Sparkles, Volume2, X } from 'lucide-react'
 import { offers, processSteps, uploadedVideos, webProjects } from './data'
@@ -21,11 +21,22 @@ function Reveal({ children, className = '', delay = 0 }) {
 function Header() {
   const [open, setOpen] = useState(false)
   const reduce = useReducedMotion()
+  const location = useLocation()
   const links = [['Home', '/'], ['Work', '/work'], ['Services', '/#services'], ['About', '/#about']]
+  useEffect(() => {
+    if (location.pathname !== '/' || !location.hash) return
+    const frame = requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+    return () => cancelAnimationFrame(frame)
+  }, [location.pathname, location.hash])
+  const isActive = label => label === 'Home'
+    ? location.pathname === '/' && !location.hash
+    : label === 'Work'
+      ? location.pathname === '/work'
+      : location.pathname === '/' && location.hash === `#${label.toLowerCase()}`
   return <motion.header initial={reduce ? false : { y: -18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: reduce ? 0 : .6, ease: [.2, .75, .2, 1] }} className="site-header sticky top-0 z-50 border-b border-black/[.06] bg-[#fffdfc]/85 backdrop-blur-xl">
     <div className="page-wrap flex h-[76px] items-center justify-between">
       <Link to="/" aria-label="Kineframes Studio home" className="inline-flex items-center rounded-md transition-transform duration-300 hover:scale-[1.03]"><img src={animatedLogo} alt="Kineframes Studio" className="block h-[46px] w-[176px] object-contain" /></Link>
-      <nav aria-label="Main navigation" className="hidden items-center gap-2 rounded-full border border-black/[.06] bg-white/75 p-1.5 md:flex">{links.map(([label, to]) => <NavLink key={label} to={to} className={({ isActive }) => `nav-link rounded-full px-4 py-2.5 ${isActive ? 'bg-[#f0efff] text-[#5b55c6]' : ''}`}>{label}</NavLink>)}</nav>
+      <nav aria-label="Main navigation" className="hidden items-center gap-2 rounded-full border border-black/[.06] bg-white/75 p-1.5 md:flex">{links.map(([label, to]) => <Link key={label} to={to} aria-current={isActive(label) ? 'page' : undefined} className={`nav-link rounded-full px-4 py-2.5 ${isActive(label) ? 'bg-[#f0efff] text-[#5b55c6]' : ''}`}>{label}</Link>)}</nav>
       <Link to="/start" className="pill hidden px-[17px] py-[11px] shadow-[0_8px_20px_rgba(31,31,36,.12)] sm:inline-flex">Start a project <ArrowUpRight size={15}/></Link>
       <button className="grid size-10 place-items-center rounded-full border border-black/10 bg-white/80 transition-all hover:border-[#c8c4f4] hover:bg-[#f0efff] md:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={18}/> : <Menu size={18}/>}</button>
     </div>

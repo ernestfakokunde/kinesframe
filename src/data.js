@@ -26,11 +26,11 @@ export const webProjects = [
 ]
 
 export const uploadedVideos = [
-  { title: 'Video 1029', src: video1029 },
-  { title: 'Video 1102', src: video1102 },
-  { title: 'Video 1221', src: video1221 },
-  { title: 'Video Project 14', src: videoProject14 },
-  { title: 'Video Project 12', src: videoProject12 },
+  { title: 'Grow', src: video1029 },
+  { title: 'Chowdeck Concept', src: video1102 },
+  { title: 'Elios Product Promo', src: video1221 },
+  { title: 'Apple Brand Film Concept', src: videoProject14 },
+  { title: 'Elios Card Film', src: videoProject12 },
 ]
 
 export const offers = [
