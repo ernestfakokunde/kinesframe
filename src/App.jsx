@@ -50,26 +50,33 @@ function Footer() {
 
 function PortfolioGrid() {
   const reduce = useReducedMotion()
-  return <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-    {webProjects.map((project, index) => <Reveal key={project.title} delay={index * .05}>
-      <motion.article whileHover={reduce ? undefined : { y: -8, rotateZ: index ? .25 : -.25 }} transition={{ type: 'spring', stiffness: 220, damping: 19 }} className="work-card group h-full overflow-hidden rounded-[22px] border border-black/[.06] bg-white p-2">
-        <a href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.title} website`} className="project-preview group relative block aspect-video rounded-[14px] bg-[#ececed]">
-          <img src={project.image} alt={project.imageAlt} loading="lazy" className="h-full w-full object-cover object-top"/>
-          <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-[11px] font-semibold text-[#1f1f24] shadow-md transition-transform group-hover:-translate-y-0.5">Visit website <ExternalLink size={13}/></span>
-        </a>
-        <div className="px-3 pb-4 pt-4"><p className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#7773d8]">{project.category} <span className="mx-1 text-[#d0cde8]">/</span> {String(index + 1).padStart(2, '0')}</p><h3 className="mt-2 text-lg font-semibold tracking-[-.045em]">{project.title}</h3><p className="mt-2 text-[13px] leading-[1.65] text-[#77747a]">{project.description}</p></div>
-      </motion.article>
-    </Reveal>)}
-    {uploadedVideos.map((video, index) => <Reveal key={video.src} delay={(index + webProjects.length) * .04}>
-      <motion.article whileHover={reduce ? undefined : { y: -8, rotateZ: index % 2 ? .25 : -.25 }} transition={{ type: 'spring', stiffness: 220, damping: 19 }} className="work-card group h-full overflow-hidden rounded-[22px] border border-black/[.06] bg-white p-2">
-        <video className="aspect-video w-full rounded-[14px] bg-[#1f1f24] object-cover" src={video.src} controls playsInline preload="metadata" aria-label={`${video.title}, with audio controls`}/>
-        <div className="flex items-center justify-between gap-3 px-2 pt-3">
-          <div><p className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#7773d8]">Motion <span className="mx-1 text-[#d0cde8]">/</span> {String(index + webProjects.length + 1).padStart(2, '0')}</p><h3 className="mt-2 text-[16px] font-semibold tracking-[-.035em]">{video.title}</h3></div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#f4f1f0] px-2.5 py-1.5 text-[10px] font-medium text-[#65636a]"><Volume2 size={12}/> Sound</span>
-        </div>
-        <p className="px-2 pb-2 pt-2 text-[13px] leading-[1.65] text-[#77747a]">{video.description}</p>
-      </motion.article>
-    </Reveal>)}
+  return <div className="space-y-16 md:space-y-24">
+    <section aria-labelledby="web-work-heading">
+      <div className="mb-7 flex flex-col gap-3 sm:mb-9 sm:flex-row sm:items-end sm:justify-between"><div><p className="mb-2 text-[11px] font-semibold uppercase tracking-[.16em] text-[#7773d8]">01 / Websites</p><h2 id="web-work-heading" className="text-2xl font-semibold tracking-[-.05em] sm:text-3xl">Thoughtful digital products.</h2></div><p className="max-w-md text-sm leading-relaxed text-[#77747a]">Interfaces made to help people find what they need and move forward with confidence.</p></div>
+      <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+        {webProjects.map((project, index) => {
+          const preview = <><img src={project.image} alt={project.imageAlt} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"/>{project.url ? <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-[11px] font-semibold text-[#1f1f24] shadow-sm">Visit website <ExternalLink size={13}/></span> : <span className="absolute bottom-3 right-3 rounded-full bg-white/95 px-3 py-2 text-[11px] font-semibold text-[#1f1f24] shadow-sm">Website design</span>}</>
+          return <Reveal key={project.title} delay={index * .04}>
+            <motion.article whileHover={reduce ? undefined : { y: -3 }} transition={{ type: 'spring', stiffness: 220, damping: 22 }} className="group h-full">
+              {project.url ? <a href={project.url} target="_blank" rel="noreferrer" aria-label={`Visit ${project.title} website`} className="project-preview relative mb-4 block aspect-[16/10] overflow-hidden rounded-[18px] bg-[#f5f5f7]">{preview}</a> : <div className="project-preview relative mb-4 block aspect-[16/10] overflow-hidden rounded-[18px] bg-[#f5f5f7]">{preview}</div>}
+              <p className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#7773d8]">{project.category} <span className="mx-1 text-[#d0cde8]">/</span> {String(index + 1).padStart(2, '0')}</p><h3 className="mt-2 text-lg font-semibold tracking-[-.04em]">{project.title}</h3><p className="mt-2 max-w-[38ch] text-[13px] leading-[1.65] text-[#77747a]">{project.description}</p>
+            </motion.article>
+          </Reveal>
+        })}
+      </div>
+    </section>
+    <section aria-labelledby="motion-work-heading">
+      <div className="mb-7 flex flex-col gap-3 sm:mb-9 sm:flex-row sm:items-end sm:justify-between"><div><p className="mb-2 text-[11px] font-semibold uppercase tracking-[.16em] text-[#7773d8]">02 / Motion</p><h2 id="motion-work-heading" className="text-2xl font-semibold tracking-[-.05em] sm:text-3xl">Stories in motion.</h2></div><p className="max-w-md text-sm leading-relaxed text-[#77747a]">A selection of brand films, product promos, and interface animations.</p></div>
+      <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+        {uploadedVideos.map((video, index) => <Reveal key={video.src} delay={index * .035}>
+          <motion.article whileHover={reduce ? undefined : { y: -3 }} transition={{ type: 'spring', stiffness: 220, damping: 22 }} className="h-full">
+            <video className="mb-4 aspect-video w-full rounded-[18px] bg-[#f1f1f3] object-cover" src={video.src} controls playsInline preload="metadata" aria-label={`${video.title}, with audio controls`}/>
+            <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-semibold uppercase tracking-[.14em] text-[#7773d8]">Motion <span className="mx-1 text-[#d0cde8]">/</span> {String(index + 1).padStart(2, '0')}</p><h3 className="mt-2 text-[16px] font-semibold tracking-[-.035em]">{video.title}</h3></div><span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#f4f1f0] px-2.5 py-1.5 text-[10px] font-medium text-[#65636a]"><Volume2 size={12}/> Sound</span></div>
+            <p className="mt-2 text-[13px] leading-[1.65] text-[#77747a]">{video.description}</p>
+          </motion.article>
+        </Reveal>)}
+      </div>
+    </section>
   </div>
 }
 function HeroBrandCard() {
@@ -128,7 +135,7 @@ function Home() {
 }
 
 function Work() {
-  return <main className="relative min-h-[70vh] overflow-hidden bg-[#f7f7f5] py-16 md:py-24"><div className="motion-orb pointer-events-none absolute -left-24 top-8 size-64 rounded-full bg-[#ffd3e4]/45 blur-[90px]"/><div className="pointer-events-none absolute -right-28 top-20 size-72 rounded-full bg-[#dfe1ff]/55 blur-[100px]"/><div className="page-wrap relative mx-auto max-w-[1120px]"><Reveal className="mx-auto mb-10 max-w-2xl text-center"><p className="eyebrow mb-3">Our work</p><h1 className="section-heading">Creative work, built with clarity<span className="text-[#ff4d5e]">.</span></h1><p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#77747a]">Two live web projects and eight motion pieces. Explore the websites or play each video with its original sound.</p></Reveal><PortfolioGrid/></div></main>
+  return <main className="min-h-[70vh] bg-white py-14 md:py-20"><div className="page-wrap mx-auto max-w-[1160px]"><Reveal className="mb-14 max-w-3xl md:mb-20"><p className="eyebrow mb-4">Selected work</p><h1 className="text-[clamp(44px,7vw,76px)] font-semibold leading-[.98] tracking-[-.075em]">Made with care.<br/><span className="text-[#7773d8]">Built for clarity.</span></h1><p className="mt-5 max-w-xl text-sm leading-relaxed text-[#77747a] sm:text-base">A collection of digital products and motion work designed to make useful ideas easier to understand.</p></Reveal><PortfolioGrid/></div></main>
 }
 function StartProject() {
   const [status, setStatus] = useState('idle')

@@ -8,8 +8,17 @@ import video1202 from './assets/1202(1).mp4'
 import videoProject11 from './assets/Video Project 11.mp4'
 import estateProImage from './assets/websites/Screenshot 2026-10-15 095212.png'
 import recappEduImage from './assets/websites/Screenshot 2026-11-29 223236.png'
+import spectraInventoryImage from './assets/Screenshot 2026-12-30 193921.png'
 
 export const webProjects = [
+  {
+    title: 'Spectra Inventory',
+    category: 'Inventory management',
+    url: 'https://spectra-inventory.vercel.app/',
+    description: 'A clear inventory workspace for tracking products, sales, and stock movement in one place.',
+    image: spectraInventoryImage,
+    imageAlt: 'Spectra Inventory website design with the headline Know your stock. Run your business with clarity.',
+  },
   {
     title: 'EstatePro',
     category: 'Real estate website',
@@ -31,10 +40,10 @@ export const webProjects = [
 export const uploadedVideos = [
   { title: 'Grow', src: video1029, description: 'A motion concept that gives the Grow brand a clear, energetic visual voice.' },
   { title: 'Chowdeck Concept', src: video1102, description: 'A food delivery concept built around bold movement and a quick, upbeat pace.' },
-  { title: 'Motion Piece 1104', src: video1104, description: 'A short motion design piece exploring movement, pacing, and visual storytelling.' },
+  { title: 'Crypto in Motion', src: video1104, description: 'A cryptocurrency concept bringing familiar tokens into a clean, floating visual sequence.' },
   { title: 'Elios Product Promo', src: video1221, description: 'A product focused promo for Elios, shaped to make the key details easy to follow.' },
-  { title: 'Motion Piece 1202', src: video1202, description: 'A concise visual study in motion, composition, and timing.' },
-  { title: 'Motion Study 11', src: videoProject11, description: 'A short motion design study with a focus on clear visual rhythm.' },
+  { title: 'Payment Confirmed', src: video1202, description: 'A mobile interface animation showing a transaction confirmation and its next step.' },
+  { title: 'Add It to Your Phone', src: videoProject11, description: 'A simple product animation showing how to add a digital pass to your phone.' },
   { title: 'Apple Brand Film Concept', src: videoProject14, description: 'A brand film concept focused on a clean, considered product story.' },
   { title: 'Elios Card Film', src: videoProject12, description: 'A compact Elios card film that brings the product presentation to life.' },
 ]
